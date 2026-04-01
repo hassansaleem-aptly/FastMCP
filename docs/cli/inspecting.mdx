@@ -1,0 +1,72 @@
+---
+title: Inspecting Servers
+sidebarTitle: Inspecting
+description: View a server's components and metadata
+icon: magnifying-glass
+---
+
+import { VersionBadge } from '/snippets/version-badge.mdx'
+
+<VersionBadge version="2.9.0" />
+
+`swiftmcp inspect` loads a server and reports what it contains — its tools, resources, prompts, version, and metadata. The default output is a human-readable summary:
+
+```bash
+swiftmcp inspect server.py
+```
+
+```
+Server: MyServer
+Instructions: A helpful MCP server
+Version: 1.0.0
+
+Components:
+  Tools: 5
+  Prompts: 2
+  Resources: 3
+  Templates: 1
+
+Environment:
+  SwiftMCP: 2.0.0
+  MCP: 1.0.0
+
+Use --format [swiftmcp|mcp] for complete JSON output
+```
+
+## JSON Output
+
+For programmatic use, two JSON formats are available:
+
+**SwiftMCP format** (`--format swiftmcp`) includes everything SwiftMCP knows about the server — tool tags, enabled status, output schemas, annotations, and custom metadata. Field names use `snake_case`. This is the format for debugging and introspecting SwiftMCP servers.
+
+**MCP protocol format** (`--format mcp`) shows exactly what MCP clients see through the protocol — only standard MCP fields, `camelCase` names, no SwiftMCP-specific extensions. This is the format for verifying client compatibility and debugging what clients actually receive.
+
+```bash
+# Full SwiftMCP metadata to stdout
+swiftmcp inspect server.py --format swiftmcp
+
+# MCP protocol view saved to file
+swiftmcp inspect server.py --format mcp -o manifest.json
+```
+
+## Options
+
+| Option | Flag | Description |
+| ------ | ---- | ----------- |
+| Format | `--format`, `-f` | `swiftmcp` or `mcp` (required when using `-o`) |
+| Output File | `--output`, `-o` | Save to file instead of stdout |
+
+## Entrypoints
+
+The `inspect` command supports the same local entrypoints as [`swiftmcp run`](/cli/running): inferred instances, explicit entrypoints, factory functions, and `swiftmcp.json` configs.
+
+```bash
+swiftmcp inspect server.py                  # inferred instance
+swiftmcp inspect server.py:my_server        # explicit entrypoint
+swiftmcp inspect server.py:create_server    # factory function
+swiftmcp inspect swiftmcp.json               # config file
+```
+
+<Warning>
+`inspect` only works with local files and `swiftmcp.json` — it doesn't connect to remote URLs or standard MCP config files.
+</Warning>

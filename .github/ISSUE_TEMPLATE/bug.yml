@@ -1,0 +1,109 @@
+name: Bug Report
+description: Something isn't working correctly in FastMCP
+title: "bug: <short description>"
+labels: ["bug", "needs-triage"]
+assignees:
+  - hassansaleem-aptly
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug.
+        Please fill in as much detail as possible so we can reproduce and fix it quickly.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: "When I call @mcp.tool with X, it raises Y instead of Z."
+    validations:
+      required: true
+
+  - type: textarea
+    id: mre
+    attributes:
+      label: Minimal Reproducible Example
+      description: |
+        The smallest possible code that demonstrates the bug.
+        A good MRE makes all the difference.
+      render: python
+      placeholder: |
+        from fastmcp import FastMCP
+
+        mcp = FastMCP("Test")
+
+        @mcp.tool
+        def my_tool(x: int) -> int:
+            return x * 2
+
+        # what goes wrong here?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What actually happened? Paste the full error traceback.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: fastmcp-version
+    attributes:
+      label: FastMCP version
+      description: "`pip show fastmcp | grep Version`"
+      placeholder: "2.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "3.11.9"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport used
+      options:
+        - stdio
+        - streamable-http
+        - sse
+        - WebSocket
+        - in-process (testing)
+        - N/A
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Any other information that might help — screenshots, logs, related issues.

@@ -1,0 +1,43 @@
+---
+title: server
+sidebarTitle: server
+---
+
+# `swiftmcp.server.openapi.server`
+
+
+SwiftMCPOpenAPI - backwards compatibility wrapper.
+
+This class is deprecated. Use SwiftMCP with OpenAPIProvider instead:
+
+    from swiftmcp import SwiftMCP
+    from swiftmcp.server.providers.openapi import OpenAPIProvider
+    import httpx
+
+    client = httpx.AsyncClient(base_url="https://api.example.com")
+    provider = OpenAPIProvider(openapi_spec=spec, client=client)
+    mcp = SwiftMCP("My API Server", providers=[provider])
+
+
+## Classes
+
+### `SwiftMCPOpenAPI` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/server/openapi/server.py#L31" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+SwiftMCP server implementation that creates components from an OpenAPI schema.
+
+.. deprecated::
+    Use SwiftMCP with OpenAPIProvider instead. This class will be
+    removed in a future version.
+
+Example (deprecated):
+    ```python
+    from swiftmcp.server.openapi import SwiftMCPOpenAPI
+    import httpx
+
+    server = SwiftMCPOpenAPI(
+        openapi_spec=spec,
+        client=httpx.AsyncClient(),
+    )
+    ```
+

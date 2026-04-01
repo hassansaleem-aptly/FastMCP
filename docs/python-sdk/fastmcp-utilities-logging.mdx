@@ -1,0 +1,58 @@
+---
+title: logging
+sidebarTitle: logging
+---
+
+# `swiftmcp.utilities.logging`
+
+
+Logging utilities for SwiftMCP.
+
+## Functions
+
+### `get_logger` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/logging.py#L14" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+get_logger(name: str) -> logging.Logger
+```
+
+
+Get a logger nested under SwiftMCP namespace.
+
+**Args:**
+- `name`: the name of the logger, which will be prefixed with 'SwiftMCP.'
+
+**Returns:**
+- a configured logger instance
+
+
+### `configure_logging` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/logging.py#L29" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+configure_logging(level: Literal['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'] | int = 'INFO', logger: logging.Logger | None = None, enable_rich_tracebacks: bool | None = None, **rich_kwargs: Any) -> None
+```
+
+
+Configure logging for SwiftMCP.
+
+**Args:**
+- `logger`: the logger to configure
+- `level`: the log level to use
+- `rich_kwargs`: the parameters to use for creating RichHandler
+
+
+### `temporary_log_level` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/logging.py#L111" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+temporary_log_level(level: str | None, logger: logging.Logger | None = None, enable_rich_tracebacks: bool | None = None, **rich_kwargs: Any)
+```
+
+
+Context manager to temporarily set log level and restore it afterwards.
+
+**Args:**
+- `level`: The temporary log level to set (e.g., "DEBUG", "INFO")
+- `logger`: Optional logger to configure (defaults to SwiftMCP logger)
+- `enable_rich_tracebacks`: Whether to enable rich tracebacks
+- `**rich_kwargs`: Additional parameters for RichHandler
+

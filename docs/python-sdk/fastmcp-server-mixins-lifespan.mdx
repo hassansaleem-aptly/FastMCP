@@ -1,0 +1,30 @@
+---
+title: lifespan
+sidebarTitle: lifespan
+---
+
+# `swiftmcp.server.mixins.lifespan`
+
+
+Lifespan and Docket task infrastructure for SwiftMCP Server.
+
+## Classes
+
+### `LifespanMixin` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/server/mixins/lifespan.py#L25" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+Mixin providing lifespan and Docket task infrastructure for SwiftMCP.
+
+
+**Methods:**
+
+#### `docket` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/server/mixins/lifespan.py#L29" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+docket(self: SwiftMCP) -> Docket | None
+```
+
+Get the Docket instance if Docket support is enabled.
+
+Returns None if Docket is not enabled or server hasn't been started yet.
+

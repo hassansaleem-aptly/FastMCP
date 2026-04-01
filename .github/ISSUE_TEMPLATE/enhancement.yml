@@ -1,0 +1,50 @@
+name: Enhancement
+description: Suggest a new feature or improvement for FastMCP
+title: "feat: <short description>"
+labels: ["enhancement"]
+assignees:
+  - hassansaleem-aptly
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, check the [CHANGELOG](../CHANGELOG.md) and open issues
+        to make sure this hasn't already been proposed or shipped.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: |
+        What problem does this solve? Use the format:
+        "I want to be able to X so that Y."
+      placeholder: "I want to be able to register tools with rate limits so that I can prevent abuse in production deployments."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: |
+        How would you like it to work? API sketches or examples are very helpful.
+      render: python
+      placeholder: |
+        @mcp.tool(rate_limit="10/minute")
+        def my_tool(query: str) -> str:
+            ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches did you think about? Why is this better?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Prior art, related issues, or other relevant information.

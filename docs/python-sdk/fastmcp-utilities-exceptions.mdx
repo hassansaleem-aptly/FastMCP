@@ -1,0 +1,20 @@
+---
+title: exceptions
+sidebarTitle: exceptions
+---
+
+# `swiftmcp.utilities.exceptions`
+
+## Functions
+
+### `iter_exc` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/exceptions.py#L12" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+iter_exc(group: BaseExceptionGroup)
+```
+
+### `get_catch_handlers` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/exceptions.py#L42" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+get_catch_handlers() -> Mapping[type[BaseException] | Iterable[type[BaseException]], Callable[[BaseExceptionGroup[Any]], Any]]
+```

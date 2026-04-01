@@ -1,0 +1,146 @@
+---
+title: Install MCP Servers
+sidebarTitle: Install MCPs
+description: Install MCP servers into Claude, Cursor, Gemini, and other clients
+icon: download
+---
+
+import { VersionBadge } from '/snippets/version-badge.mdx'
+
+<VersionBadge version="2.10.3" />
+
+`swiftmcp install` registers a server with an MCP client application so the client can launch it automatically. Each MCP client runs servers in its own isolated environment, which means dependencies need to be explicitly declared — you can't rely on whatever happens to be installed locally.
+
+```bash
+swiftmcp install claude-desktop server.py
+swiftmcp install claude-code server.py --with pandas --with matplotlib
+swiftmcp install cursor server.py -e .
+```
+
+<Warning>
+`uv` must be installed and available in your system PATH. Both Claude Desktop and Cursor run servers in isolated environments managed by `uv`. On macOS, install it globally with Homebrew for Claude Desktop compatibility: `brew install uv`.
+</Warning>
+
+## Supported Clients
+
+| Client | Install method |
+| ------ | -------------- |
+| `claude-code` | Claude Code's built-in MCP management |
+| `claude-desktop` | Direct config file modification |
+| `cursor` | Deeplink that opens Cursor for confirmation |
+| `gemini-cli` | Gemini CLI's built-in MCP management |
+| `goose` | Deeplink that opens Goose for confirmation (uses `uvx`) |
+| `mcp-json` | Generates standard MCP JSON config for manual use |
+| `stdio` | Outputs the shell command to run via stdio |
+
+## Declaring Dependencies
+
+Because MCP clients run servers in isolation, you need to tell the install command what your server needs. There are two approaches:
+
+**Command-line flags** let you specify dependencies directly:
+
+```bash
+swiftmcp install claude-desktop server.py --with pandas --with "sqlalchemy>=2.0"
+swiftmcp install cursor server.py -e . --with-requirements requirements.txt
+```
+
+**`swiftmcp.json`** configuration files declare dependencies alongside the server definition. When you install from a config file, dependencies are picked up automatically:
+
+```bash
+swiftmcp install claude-desktop swiftmcp.json
+swiftmcp install claude-desktop  # auto-detects swiftmcp.json in current directory
+```
+
+See [Server Configuration](/deployment/server-configuration) for the full config format.
+
+## Options
+
+| Option | Flag | Description |
+| ------ | ---- | ----------- |
+| Server Name | `--server-name`, `-n` | Custom name for the server |
+| Editable Package | `--with-editable`, `-e` | Install a directory in editable mode |
+| Extra Packages | `--with` | Additional packages (repeatable) |
+| Environment Variables | `--env` | `KEY=VALUE` pairs (repeatable) |
+| Environment File | `--env-file`, `-f` | Load env vars from a `.env` file |
+| Python | `--python` | Python version (e.g., `3.11`) |
+| Project | `--project` | Run within a uv project directory |
+| Requirements | `--with-requirements` | Install from a requirements file |
+| Config Path | `--config-path` | Custom path to Claude Desktop config directory (`claude-desktop` only) |
+
+## Examples
+
+```bash
+# Basic install with auto-detected server instance
+swiftmcp install claude-desktop server.py
+
+# Install from swiftmcp.json with auto-detection
+swiftmcp install claude-desktop
+
+# Explicit entrypoint with dependencies
+swiftmcp install claude-desktop server.py:my_server \
+  --server-name "My Analysis Server" \
+  --with pandas
+
+# With environment variables
+swiftmcp install claude-code server.py \
+  --env API_KEY=secret \
+  --env DEBUG=true
+
+# With env file
+swiftmcp install cursor server.py --env-file .env
+
+# Specific Python version and requirements file
+swiftmcp install claude-desktop server.py \
+  --python 3.11 \
+  --with-requirements requirements.txt
+
+# With custom config path (claude-desktop only)
+swiftmcp install claude-desktop server.py \
+  --config-path "C:\Users\username\AppData\Local\Packages\Claude_xyz\LocalCache\Roaming\Claude"
+```
+
+## Generating MCP JSON
+
+The `mcp-json` target generates standard MCP configuration JSON instead of installing into a specific client. This is useful for clients that SwiftMCP doesn't directly support, for CI/CD environments, or for sharing server configs:
+
+```bash
+swiftmcp install mcp-json server.py
+```
+
+The output follows the standard format used by Claude Desktop, Cursor, and other MCP clients:
+
+```json
+{
+  "server-name": {
+    "command": "uv",
+    "args": ["run", "--with", "swiftmcp", "swiftmcp", "run", "/path/to/server.py"],
+    "env": {
+      "API_KEY": "value"
+    }
+  }
+}
+```
+
+Use `--copy` to send it to your clipboard instead of stdout.
+
+## Generating Stdio Commands
+
+The `stdio` target outputs the shell command an MCP host would use to start your server over stdio:
+
+```bash
+swiftmcp install stdio server.py
+# Output: uv run --with swiftmcp swiftmcp run /absolute/path/to/server.py
+```
+
+When installing from a `swiftmcp.json`, dependencies from the config are included automatically:
+
+```bash
+swiftmcp install stdio swiftmcp.json
+# Output: uv run --with swiftmcp --with pillow --with 'qrcode[pil]>=8.0' swiftmcp run /path/to/server.py
+```
+
+Use `--copy` to copy to clipboard.
+
+<Tip>
+`swiftmcp install` is designed for local server files with stdio transport. For remote servers running over HTTP, use your client's native configuration — SwiftMCP's value here is simplifying the complex local setup with `uv`, dependencies, and environment variables.
+</Tip>

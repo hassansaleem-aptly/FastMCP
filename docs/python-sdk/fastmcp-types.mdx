@@ -1,0 +1,25 @@
+---
+title: types
+sidebarTitle: types
+---
+
+# `swiftmcp.types`
+
+
+Reusable type annotations for SwiftMCP tool parameters.
+
+These types can be used in tool function signatures to influence how
+parameters are presented in UIs (e.g. ``swiftmcp dev apps``) and
+serialized in JSON Schema.
+
+Example::
+
+    from swiftmcp import SwiftMCP
+    from swiftmcp.types import Textarea
+
+    mcp = SwiftMCP("demo")
+
+    @mcp.tool()
+    def run_query(sql: Textarea) -> str:
+        ...
+

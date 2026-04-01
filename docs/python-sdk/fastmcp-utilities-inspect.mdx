@@ -1,0 +1,143 @@
+---
+title: inspect
+sidebarTitle: inspect
+---
+
+# `swiftmcp.utilities.inspect`
+
+
+Utilities for inspecting SwiftMCP instances.
+
+## Functions
+
+### `inspect_swiftmcp_v2` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L100" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+inspect_swiftmcp_v2(mcp: SwiftMCP[Any]) -> SwiftMCPInfo
+```
+
+
+Extract information from a SwiftMCP v2.x instance.
+
+**Args:**
+- `mcp`: The SwiftMCP v2.x instance to inspect
+
+**Returns:**
+- SwiftMCPInfo dataclass containing the extracted information
+
+
+### `inspect_swiftmcp_v1` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L236" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+inspect_swiftmcp_v1(mcp: SwiftMCP1x) -> SwiftMCPInfo
+```
+
+
+Extract information from a SwiftMCP v1.x instance using a Client.
+
+**Args:**
+- `mcp`: The SwiftMCP v1.x instance to inspect
+
+**Returns:**
+- SwiftMCPInfo dataclass containing the extracted information
+
+
+### `inspect_swiftmcp` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L378" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+inspect_swiftmcp(mcp: SwiftMCP[Any] | SwiftMCP1x) -> SwiftMCPInfo
+```
+
+
+Extract information from a SwiftMCP instance into a dataclass.
+
+This function automatically detects whether the instance is SwiftMCP v1.x or v2.x
+and uses the appropriate extraction method.
+
+**Args:**
+- `mcp`: The SwiftMCP instance to inspect (v1.x or v2.x)
+
+**Returns:**
+- SwiftMCPInfo dataclass containing the extracted information
+
+
+### `format_swiftmcp_info` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L403" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+format_swiftmcp_info(info: SwiftMCPInfo) -> bytes
+```
+
+
+Format SwiftMCPInfo as SwiftMCP-specific JSON.
+
+This includes SwiftMCP-specific fields like tags, enabled, annotations, etc.
+
+
+### `format_mcp_info` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L432" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+format_mcp_info(mcp: SwiftMCP[Any] | SwiftMCP1x) -> bytes
+```
+
+
+Format server info as standard MCP protocol JSON.
+
+Uses Client to get the standard MCP protocol format with camelCase fields.
+Includes version metadata at the top level.
+
+
+### `format_info` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L465" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+```python
+format_info(mcp: SwiftMCP[Any] | SwiftMCP1x, format: InspectFormat | Literal['swiftmcp', 'mcp'], info: SwiftMCPInfo | None = None) -> bytes
+```
+
+
+Format server information according to the specified format.
+
+**Args:**
+- `mcp`: The SwiftMCP instance
+- `format`: Output format ("swiftmcp" or "mcp")
+- `info`: Pre-extracted SwiftMCPInfo (optional, will be extracted if not provided)
+
+**Returns:**
+- JSON bytes in the requested format
+
+
+## Classes
+
+### `ToolInfo` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L19" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+Information about a tool.
+
+
+### `PromptInfo` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L35" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+Information about a prompt.
+
+
+### `ResourceInfo` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L49" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+Information about a resource.
+
+
+### `TemplateInfo` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L65" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+Information about a resource template.
+
+
+### `SwiftMCPInfo` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L82" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+Information extracted from a SwiftMCP instance.
+
+
+### `InspectFormat` <sup><a href="https://github.com/hassansaleem-aptly/swiftmcp/blob/main/src/swiftmcp/utilities/inspect.py#L396" target="_blank"><Icon icon="github" style="width: 14px; height: 14px;" /></a></sup>
+
+
+Output format for inspect command.
+
